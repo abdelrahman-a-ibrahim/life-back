@@ -12,46 +12,82 @@
     <string name="disclosure_body">Android keeps screen time behind a setting called \"Usage access\". On the next screen, find LifeBack, switch it on, then come back here.</string>
     <string name="grant_button">Give access and see my report</string>
 
+    <string name="help_title">Access still off?</string>
+    <string name="help_body">On newer Android phones, apps installed outside the Play Store need one extra step:</string>
+    <string name="help_step_1">Tap \"Open app info\" below.</string>
+    <string name="help_step_2">Tap ⋮ at the top, then \"Allow restricted settings\", and confirm. If ⋮ isn\'t there, try switching access on once first, then come back.</string>
+    <string name="help_step_3">Come back here and tap \"Try again\".</string>
+    <string name="help_open_info">Open app info</string>
+    <string name="help_try_again">Try again</string>
+
     <string name="loading">Reading your year…</string>
     <string name="empty_title">No screen time found yet</string>
     <string name="empty_body">This phone hasn\'t recorded any usage history we can read. If you just turned on access, wait a moment and try again.</string>
     <string name="retry">Try again</string>
 
-    <!-- Report -->
+    <!-- Report: header -->
     <string name="year_label">Your %1$d on screen</string>
-    <string name="hero_label">full days on your phone since January 1</string>
-    <string name="hero_sub">%1$s hours in total. That\'s %2$s%% of every waking day.</string>
-    <string name="legend_lost">Days lost to the screen</string>
-    <string name="legend_elapsed">Rest of the year so far</string>
-    <string name="legend_future">Still ahead</string>
-    <string name="stat_daily">Daily average</string>
-    <string name="stat_social">Social media &amp; video</string>
     <string name="scanned_at">Scanned at %1$s</string>
     <string name="rescan">Scan again</string>
-    <string name="stat_screen_on">Total screen time, last 7 days (per day)</string>
-    <string name="stats_note">Year figures count time inside apps only. Total screen time counts every minute the screen is on, home screen, notifications and lock screen included, the same as Digital Wellbeing. Time in apps, last 7 days: %1$s a day.</string>
-    <string name="stat_recent">Last 7 days, per day</string>
-    <string name="estimated_note">Your phone only kept history from %1$s, so the full-year numbers are estimated from your daily average.</string>
+    <string name="more_options">More options</string>
+    <string name="switch_language">العربية</string>
+    <string name="estimated_banner">Your phone only kept history from %1$s. Numbers before that are estimated from your daily average.</string>
 
+    <!-- Report: hero -->
+    <string name="hero_label_screen">hours on your phone since January 1</string>
+    <string name="hero_label_apps">hours inside apps since January 1</string>
+    <string name="hero_minutes">That\'s %1$s minutes.</string>
+    <string name="hero_context">%1$s full work months (160 hours each), or %2$s%% of every waking day.</string>
+    <string name="hero_info">How is this counted?</string>
+    <string name="info_title">How we count</string>
+    <string name="info_body_screen">Total screen time counts every minute your screen is on: apps, home screen, notifications and lock screen, the same way Digital Wellbeing counts.\n\nAndroid keeps that detail only for recent days. Over the last 7 days your screen was on %1$s a day, and you spent %2$s a day inside apps. Android keeps app time for the whole year (%3$s hours), so we scale it by that same ratio to estimate the year.</string>
+    <string name="info_body_apps">This counts time spent inside apps, from Android\'s own usage history. It doesn\'t include the home screen or lock screen, so it\'s lower than Digital Wellbeing\'s screen time.</string>
+    <string name="ok">Got it</string>
+
+    <string name="grid_description">Calendar of %1$d: %2$d days lost to the screen out of %3$d so far.</string>
+    <string name="legend_lost">Full days on screen</string>
+    <string name="legend_elapsed">Rest of the year so far</string>
+    <string name="legend_future">Still ahead</string>
+
+    <!-- Report: stats -->
+    <string name="stat_per_day">A day, on average</string>
+    <string name="stat_social">Social media &amp; video</string>
+    <string name="stat_trend_label">In apps this week vs last week</string>
+    <string name="stat_recent">In apps, last 7 days (per day)</string>
+
+    <!-- Report: months -->
     <string name="section_months">Month by month</string>
-    <string name="months_caption">Average per day in each month.</string>
-    <string name="months_caption_est">Average per day in each month. Lighter bars come from Android\'s yearly summary, so they\'re approximate.</string>
-    <string name="no_data">no data</string>
+    <string name="months_caption">Average time inside apps per day. Tap a bar to see it.</string>
+    <string name="months_caption_est">Average time inside apps per day. Tap a bar to see it. The dashed bar is estimated from Android\'s yearly summary.</string>
+    <string name="month_value">%1$s: %2$s a day</string>
+    <string name="months_estimated">estimated</string>
+
+    <!-- Report: apps -->
     <string name="section_apps">Where the time went</string>
+    <string name="apps_caption">Share of your time inside apps this year.</string>
+    <string name="social_chip">Social</string>
+
+    <!-- Report: equivalents -->
     <string name="section_instead">What that time could have been</string>
     <string name="eq_dinners">dinners with your family</string>
     <string name="eq_books">books read cover to cover</string>
-    <string name="eq_languages">new languages learned to beginner level</string>
-    <string name="eq_walks">km walked with a friend</string>
+    <string name="eq_weekends">whole weekends, awake</string>
+    <string name="eq_work_months">months of full-time work</string>
 
+    <!-- Report: win it back -->
     <string name="section_cut">Win it back</string>
     <string name="cut_label">If you cut %1$s a day from now on…</string>
     <string name="cut_result">%1$s hours back every year</string>
-    <string name="cut_detail">That\'s %1$s full days a year, or %2$s family dinners.</string>
+    <string name="cut_detail">That\'s %1$s full weekends a year, or %2$s family dinners.</string>
+    <string name="set_limit">Set a daily limit for your apps</string>
 
+    <!-- Report: share and footer -->
     <string name="share_button">Share my result</string>
-    <string name="share_text">I\'ve spent %1$s full days on my phone since January 1 (%2$s hours). How about you? Check yours with LifeBack.</string>
-    <string name="footnote">Equivalents use rough averages: a book ≈ 7 hours, a family dinner ≈ 1.5 hours, a beginner level in a language ≈ 150 hours, walking at 5 km/h. Waking day = 16 hours.</string>
+    <string name="share_text">I\'ve spent %1$s hours on my phone since January 1. How about you? Check yours with LifeBack.</string>
+    <string name="share_card_label">hours on my phone since January 1</string>
+    <string name="share_card_sub">That\'s %1$s minutes. How about you?</string>
+    <string name="privacy_line">🔒 Only you have seen these numbers. Nothing leaves your phone.</string>
+    <string name="footnote">Equivalents use rough averages: a family dinner ≈ 1.5 hours, a book ≈ 7 hours, a weekend ≈ 32 waking hours, a work month ≈ 160 hours. Waking day = 16 hours.</string>
 
     <string name="fmt_hm">%1$dh %2$dm</string>
     <string name="fmt_h">%1$dh</string>

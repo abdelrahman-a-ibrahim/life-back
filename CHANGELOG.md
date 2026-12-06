@@ -2,6 +2,30 @@
 
 Every push to `main` builds an APK and publishes it under Releases. The release notes on GitHub are written from this file by CI, so edit them here.
 
+## build-10: UX overhaul
+
+**Headline**
+- The big number is now hours (with minutes under it), shown first, above the calendar
+- One headline number: total screen time since January 1, the same thing Digital Wellbeing counts. Android keeps screen on/off detail only for recent days, so the year is estimated from time in apps × the last 7 days' screen-time ratio (capped at 2.5×). Falls back to time in apps when that's not available
+- "How is this counted?" explains the method with your own numbers
+- Context line: full work months and share of every waking day
+
+**Permission**
+- If you come back from Settings without access, a help card shows the "Allow restricted settings" steps with a button straight to App info
+
+**Report**
+- Banner at the top when the phone's history doesn't reach January 1
+- New stat: this week vs last week (time in apps), when Android kept last week's detail
+- Month chart: tap a bar to see its value; months estimated from Android's yearly summary are merged into one dashed bar; clearer month labels (numbers in Arabic, Jan/Feb in English)
+- "Social" tag next to social and video apps
+- Equivalents now: family dinners, books, whole weekends, months of full-time work
+- "Set a daily limit for your apps" opens the phone's screen-time app
+- Header tidied: language moved into the ⋮ menu; legend wraps cleanly
+- Privacy line at the bottom; calendar described for TalkBack
+
+**Share**
+- "Share my result" now shares a picture card (1080×1350) with the hours, the calendar and the app name, plus the text
+
 ## build-9: honest app bars
 
 **Changes**

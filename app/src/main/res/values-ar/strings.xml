@@ -11,45 +11,74 @@
     <string name="disclosure_body">أندرويد بيحمي وقت الاستخدام بإعداد اسمه \"الوصول إلى بيانات الاستخدام\". في الشاشة الجاية، دوّر على LifeBack وفعّله، وارجع هنا.</string>
     <string name="grant_button">اسمح وشوف تقريري</string>
 
+    <string name="help_title">الإذن لسه مقفول؟</string>
+    <string name="help_body">في الموبايلات الحديثة، التطبيقات اللي متسطّبة من برّه Play Store محتاجة خطوة زيادة:</string>
+    <string name="help_step_1">دوس «افتح معلومات التطبيق» تحت.</string>
+    <string name="help_step_2">دوس ⋮ فوق، وبعدين «Allow restricted settings»، وأكّد. لو ⋮ مش ظاهرة، جرّب تفعّل الإذن مرة الأول وارجع.</string>
+    <string name="help_step_3">ارجع هنا ودوس «جرّب تاني».</string>
+    <string name="help_open_info">افتح معلومات التطبيق</string>
+    <string name="help_try_again">جرّب تاني</string>
+
     <string name="loading">بنقرا سنتك…</string>
     <string name="empty_title">لسه مفيش بيانات استخدام</string>
     <string name="empty_body">الموبايل ده مسجّلش أي سجل استخدام نقدر نقراه. لو لسه مفعّل الإذن، استنى شوية وجرّب تاني.</string>
     <string name="retry">جرّب تاني</string>
 
     <string name="year_label">سنة %1$d على الشاشة</string>
-    <string name="hero_label">يوم كامل على موبايلك من أول يناير</string>
-    <string name="hero_sub">%1$s ساعة في المجموع. يعني %2$s%% من كل يوم وإنت صاحي.</string>
-    <string name="legend_lost">أيام راحت على الشاشة</string>
-    <string name="legend_elapsed">باقي السنة لحد النهارده</string>
-    <string name="legend_future">لسه جايين</string>
-    <string name="stat_daily">المتوسط اليومي</string>
-    <string name="stat_social">سوشيال ميديا وفيديو</string>
     <string name="scanned_at">اتقرت الساعة %1$s</string>
     <string name="rescan">امسح من جديد</string>
-    <string name="stat_screen_on">إجمالي وقت الشاشة، آخر ٧ أيام (في اليوم)</string>
-    <string name="stats_note">أرقام السنة بتحسب الوقت جوه التطبيقات بس. إجمالي وقت الشاشة بيحسب كل دقيقة الشاشة فيها منوّرة، بما فيها الشاشة الرئيسية والإشعارات وشاشة القفل، زي Digital Wellbeing بالظبط. الوقت جوه التطبيقات آخر ٧ أيام: %1$s في اليوم.</string>
-    <string name="stat_recent">آخر ٧ أيام، في اليوم</string>
-    <string name="estimated_note">موبايلك محتفظ بالسجل من %1$s بس، فأرقام السنة كلها متقدّرة من متوسطك اليومي.</string>
+    <string name="more_options">اختيارات تانية</string>
+    <string name="switch_language">English</string>
+    <string name="estimated_banner">موبايلك محتفظ بالسجل من %1$s بس. الأرقام اللي قبل كده متقدّرة من متوسطك اليومي.</string>
+
+    <string name="hero_label_screen">ساعة على موبايلك من أول يناير</string>
+    <string name="hero_label_apps">ساعة جوه التطبيقات من أول يناير</string>
+    <string name="hero_minutes">يعني %1$s دقيقة.</string>
+    <string name="hero_context">يعني %1$s شهر شغل كامل (١٦٠ ساعة للشهر)، أو %2$s%% من كل يوم وإنت صاحي.</string>
+    <string name="hero_info">بنحسبها إزاي؟</string>
+    <string name="info_title">بنحسب إزاي</string>
+    <string name="info_body_screen">إجمالي وقت الشاشة بيحسب كل دقيقة الشاشة فيها منوّرة: التطبيقات والشاشة الرئيسية والإشعارات وشاشة القفل، بنفس طريقة Digital Wellbeing.\n\nأندرويد بيحتفظ بالتفصيلة دي لآخر كام يوم بس. في آخر ٧ أيام شاشتك كانت منوّرة %1$s في اليوم، وقضيت %2$s في اليوم جوه التطبيقات. وأندرويد محتفظ بوقت التطبيقات للسنة كلها (%3$s ساعة)، فبنضربه في نفس النسبة عشان نقدّر السنة.</string>
+    <string name="info_body_apps">ده الوقت اللي قضيته جوه التطبيقات، من سجل أندرويد نفسه. مش بيحسب الشاشة الرئيسية ولا شاشة القفل، فهو أقل من رقم Digital Wellbeing.</string>
+    <string name="ok">تمام</string>
+
+    <string name="grid_description">نتيجة سنة %1$d: %2$d يوم راحوا على الشاشة من %3$d يوم لحد النهارده.</string>
+    <string name="legend_lost">أيام كاملة على الشاشة</string>
+    <string name="legend_elapsed">باقي السنة لحد النهارده</string>
+    <string name="legend_future">لسه جايين</string>
+
+    <string name="stat_per_day">في اليوم، في المتوسط</string>
+    <string name="stat_social">سوشيال ميديا وفيديو</string>
+    <string name="stat_trend_label">جوه التطبيقات الأسبوع ده مقارنة باللي فات</string>
+    <string name="stat_recent">جوه التطبيقات، آخر ٧ أيام (في اليوم)</string>
 
     <string name="section_months">شهر بشهر</string>
-    <string name="months_caption">متوسط اليوم في كل شهر.</string>
-    <string name="months_caption_est">متوسط اليوم في كل شهر. الأعمدة الفاتحة جاية من ملخص أندرويد السنوي، فهي تقريبية.</string>
-    <string name="no_data">مفيش بيانات</string>
+    <string name="months_caption">متوسط الوقت جوه التطبيقات في اليوم. المس أي عمود عشان تشوف رقمه.</string>
+    <string name="months_caption_est">متوسط الوقت جوه التطبيقات في اليوم. المس أي عمود عشان تشوف رقمه. العمود المتقطّع متقدّر من ملخص أندرويد السنوي.</string>
+    <string name="month_value">%1$s: %2$s في اليوم</string>
+    <string name="months_estimated">تقديري</string>
+
     <string name="section_apps">الوقت راح فين</string>
+    <string name="apps_caption">نسبته من وقتك جوه التطبيقات السنة دي.</string>
+    <string name="social_chip">سوشيال</string>
+
     <string name="section_instead">الوقت ده كان ممكن يبقى إيه</string>
     <string name="eq_dinners">عشا مع عيلتك</string>
     <string name="eq_books">كتاب تقراه من الجلدة للجلدة</string>
-    <string name="eq_languages">لغة جديدة لمستوى المبتدئ</string>
-    <string name="eq_walks">كيلو تمشيه مع صاحبك</string>
+    <string name="eq_weekends">ويك إند كامل وإنت صاحي</string>
+    <string name="eq_work_months">شهر شغل كامل</string>
 
     <string name="section_cut">استرجع وقتك</string>
     <string name="cut_label">لو قلّلت %1$s في اليوم من النهارده…</string>
     <string name="cut_result">%1$s ساعة ترجعلك كل سنة</string>
-    <string name="cut_detail">يعني %1$s يوم كامل في السنة، أو %2$s عشا مع العيلة.</string>
+    <string name="cut_detail">يعني %1$s ويك إند كامل في السنة، أو %2$s عشا مع العيلة.</string>
+    <string name="set_limit">حط حد يومي لتطبيقاتك</string>
 
     <string name="share_button">شارك نتيجتي</string>
-    <string name="share_text">قضيت %1$s يوم كامل على موبايلي من أول يناير (%2$s ساعة). وإنت؟ اعرف رقمك بتطبيق LifeBack.</string>
-    <string name="footnote">المقارنات بمتوسطات تقريبية: الكتاب ≈ ٧ ساعات، العشا العائلي ≈ ساعة ونص، مستوى المبتدئ في لغة ≈ ١٥٠ ساعة، المشي ٥ كم/ساعة. اليوم وإنت صاحي = ١٦ ساعة.</string>
+    <string name="share_text">قضيت %1$s ساعة على موبايلي من أول يناير. وإنت؟ اعرف رقمك بتطبيق LifeBack.</string>
+    <string name="share_card_label">ساعة على موبايلي من أول يناير</string>
+    <string name="share_card_sub">يعني %1$s دقيقة. وإنت؟</string>
+    <string name="privacy_line">🔒 الأرقام دي محدش شافها غيرك. مفيش حاجة بتخرج من موبايلك.</string>
+    <string name="footnote">المقارنات بمتوسطات تقريبية: العشا العائلي ≈ ساعة ونص، الكتاب ≈ ٧ ساعات، الويك إند ≈ ٣٢ ساعة وإنت صاحي، شهر الشغل ≈ ١٦٠ ساعة. اليوم وإنت صاحي = ١٦ ساعة.</string>
 
     <string name="fmt_hm">%1$d س %2$d د</string>
     <string name="fmt_h">%1$d س</string>

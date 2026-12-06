@@ -11,7 +11,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 sealed interface UiState {
-    data object NeedsAccess : UiState
+    /** [showHelp]: the user went to Settings and came back without access, so show the step-by-step help. */
+    data class NeedsAccess(val showHelp: Boolean) : UiState
     data object Loading : UiState
     data object Empty : UiState
     data class Ready(val report: Report) : UiState
@@ -24,10 +25,17 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val _state = MutableStateFlow<UiState>(UiState.Loading)
     val state: StateFlow<UiState> = _state.asStateFlow()
 
+    private var askedForAccess = false
+
+    fun requestAccess() {
+        askedForAccess = true
+        repo.openUsageAccessSettings()
+    }
+
     /** Called on every resume, so the report appears as soon as the user comes back from Settings. */
     fun refresh(force: Boolean = false) {
         if (!repo.hasUsageAccess()) {
-            _state.value = UiState.NeedsAccess
+            _state.value = UiState.NeedsAccess(showHelp = askedForAccess)
             return
         }
         if (!force && _state.value is UiState.Ready) return

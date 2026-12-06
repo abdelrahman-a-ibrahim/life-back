@@ -38,8 +38,12 @@ data class Report(
     val totalMs: Long,
     val socialMs: Long,
     val dailyAvgMs: Long,
-    /** Average per day over the last 7 days, comparable with Digital Wellbeing. */
+    /** Time inside apps per day, last 7 days. */
     val recentDailyMs: Long,
+    /** Time inside apps per day, the 7 days before that. Null when Android didn't keep that history. */
+    val prevWeekDailyMs: Long?,
+    /** Estimated total screen time since January 1 (see buildReport). Null where it can't be estimated. */
+    val screenYearMs: Long?,
     /** Screen-on time per day over the last 7 days, the way Digital Wellbeing counts it
      *  (home screen and lock screen included). Null where Android doesn't provide it. */
     val recentScreenOnMs: Long?,
@@ -87,6 +91,24 @@ class UsageRepository(private val context: Context) {
                 Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             )
         }
+    }
+
+    /** This app's page in Settings, where "Allow restricted settings" lives on Android 13+. */
+    fun openAppInfo() {
+        context.startActivity(
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
+    }
+
+    /** Opens the phone's own screen-time app (where app timers live), or Settings if there's none. */
+    fun openAppTimers() {
+        for (pkg in listOf("com.samsung.android.forest", "com.google.android.apps.wellbeing")) {
+            val launch = pm.getLaunchIntentForPackage(pkg) ?: continue
+            context.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            return
+        }
+        context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     suspend fun loadReport(): Report = withContext(Dispatchers.Default) { buildReport() }
@@ -174,6 +196,16 @@ class UsageRepository(private val context: Context) {
                 AppUsage(pkg, labelOf(pkg), iconOf(pkg), (ms * scale).toLong(), isSocial(pkg))
             }
 
+        // Total screen time for the year. Android only keeps screen on/off events for recent days,
+        // so the year is estimated: time in apps × (screen time ÷ time in apps over the last 7 days).
+        // The ratio is capped so one odd week can't blow the number up.
+        val recentApp = appTimePerDay(usm, allowed, end - 7 * DAY_MS, end)
+        val screenOn = recentScreenOnAverage(usm, end)
+        val ratio = if (screenOn != null && recentApp != null && recentApp > 0) {
+            (screenOn.toDouble() / recentApp).coerceIn(1.0, 2.5)
+        } else null
+        val screenYear = ratio?.let { total * it }
+
         return Report(
             year = today.year,
             daysElapsed = daysElapsed,
@@ -181,8 +213,10 @@ class UsageRepository(private val context: Context) {
             totalMs = total.toLong(),
             socialMs = social.toLong(),
             dailyAvgMs = dailyAvg.toLong(),
-            recentDailyMs = recentDailyAverage(usm, allowed, end),
-            recentScreenOnMs = recentScreenOnAverage(usm, end),
+            recentDailyMs = recentApp ?: dailyAvg.toLong(),
+            prevWeekDailyMs = appTimePerDay(usm, allowed, end - 14 * DAY_MS, end - 7 * DAY_MS),
+            recentScreenOnMs = screenOn,
+            screenYearMs = screenYear?.toLong(),
             scannedAt = end,
             estimated = estimated,
             coverageStart = coverageStart,
@@ -229,24 +263,27 @@ class UsageRepository(private val context: Context) {
         return (total / days).toLong()
     }
 
-    /** Average per day over the last 7 days from daily buckets, the same window Digital Wellbeing shows. */
-    private fun recentDailyAverage(usm: UsageStatsManager?, allowed: Set<String>, end: Long): Long {
-        val weekStart = end - 7 * DAY_MS
+    /**
+     * Time inside apps per day in [from, to), from daily buckets. Null when Android kept less than
+     * 5 days of daily history for that window, so a comparison would be guesswork.
+     */
+    private fun appTimePerDay(usm: UsageStatsManager?, allowed: Set<String>, from: Long, to: Long): Long? {
         val covered = mutableListOf<LongArray>()
         var total = 0.0
-        val buckets = usm?.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, weekStart, end).orEmpty()
+        val buckets = usm?.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, from, to).orEmpty()
             .groupBy { it.firstTimeStamp to it.lastTimeStamp }
             .entries.sortedBy { it.key.first }
         for ((range, entries) in buckets) {
             val (b, e) = range
             val len = (e - b).coerceAtLeast(1L)
             val sum = entries.filter { it.packageName in allowed }.sumOf { it.totalTimeInForeground }
-            for (seg in uncovered(maxOf(b, weekStart), minOf(e, end), covered)) {
+            for (seg in uncovered(maxOf(b, from), minOf(e, to), covered)) {
                 total += sum * (seg[1] - seg[0]).toDouble() / len
                 covered += seg
             }
         }
-        val days = (covered.sumOf { it[1] - it[0] }.toDouble() / DAY_MS).coerceAtLeast(1.0)
+        val days = covered.sumOf { it[1] - it[0] }.toDouble() / DAY_MS
+        if (days < 5.0) return null
         return (total / days).toLong()
     }
 

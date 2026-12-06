@@ -40,10 +40,18 @@ private fun App(vm: MainViewModel = viewModel()) {
 
     Surface(Modifier.fillMaxSize(), color = Bg) {
         when (val s = state) {
-            UiState.NeedsAccess -> IntroScreen(onGrant = vm.repo::openUsageAccessSettings)
+            is UiState.NeedsAccess -> IntroScreen(
+                showHelp = s.showHelp,
+                onGrant = vm::requestAccess,
+                onOpenAppInfo = vm.repo::openAppInfo,
+            )
             UiState.Loading -> LoadingScreen()
             UiState.Empty -> EmptyScreen(onRetry = { vm.refresh(force = true) })
-            is UiState.Ready -> ReportScreen(s.report, onRescan = { vm.refresh(force = true) })
+            is UiState.Ready -> ReportScreen(
+                s.report,
+                onRescan = { vm.refresh(force = true) },
+                onSetLimit = vm.repo::openAppTimers,
+            )
         }
     }
 }
