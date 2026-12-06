@@ -1,6 +1,7 @@
 package app.lifeback.data
 
 import android.app.AppOpsManager
+import android.app.usage.UsageEvents
 import android.app.usage.UsageStats
 import android.app.usage.UsageStatsManager
 import android.content.Context
@@ -39,6 +40,11 @@ data class Report(
     val dailyAvgMs: Long,
     /** Average per day over the last 7 days, comparable with Digital Wellbeing. */
     val recentDailyMs: Long,
+    /** Screen-on time per day over the last 7 days, the way Digital Wellbeing counts it
+     *  (home screen and lock screen included). Null where Android doesn't provide it. */
+    val recentScreenOnMs: Long?,
+    /** When this report was read. */
+    val scannedAt: Long,
     /** True when the phone's history doesn't reach back to January 1 and the gap is filled from the daily average. */
     val estimated: Boolean,
     val coverageStart: Long,
@@ -176,6 +182,8 @@ class UsageRepository(private val context: Context) {
             socialMs = social.toLong(),
             dailyAvgMs = dailyAvg.toLong(),
             recentDailyMs = recentDailyAverage(usm, allowed, end),
+            recentScreenOnMs = recentScreenOnAverage(usm, end),
+            scannedAt = end,
             estimated = estimated,
             coverageStart = coverageStart,
             monthDailyAvg = List(12) { m ->
@@ -184,6 +192,41 @@ class UsageRepository(private val context: Context) {
             monthEstimated = monthEstimated.toList(),
             apps = apps,
         )
+    }
+
+    /** Screen-on time per day over the last 7 days, from screen on/off events (Android 9+). */
+    private fun recentScreenOnAverage(usm: UsageStatsManager?, end: Long): Long? {
+        if (usm == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return null
+        val weekStart = end - 7 * DAY_MS
+        val events = usm.queryEvents(weekStart, end) ?: return null
+        val e = UsageEvents.Event()
+        var onSince: Long? = null
+        var firstSeen: Long? = null
+        var total = 0L
+        while (events.hasNextEvent()) {
+            events.getNextEvent(e)
+            when (e.eventType) {
+                UsageEvents.Event.SCREEN_INTERACTIVE -> {
+                    if (firstSeen == null) firstSeen = e.timeStamp
+                    if (onSince == null) onSince = e.timeStamp
+                }
+                UsageEvents.Event.SCREEN_NON_INTERACTIVE -> {
+                    if (firstSeen == null) {
+                        // Screen was already on when the window started.
+                        firstSeen = weekStart
+                        onSince = weekStart
+                    }
+                    onSince?.let { total += e.timeStamp - it }
+                    onSince = null
+                }
+            }
+        }
+        onSince?.let { total += end - it }
+        // If events reach back to (about) the start of the window, the whole week counts,
+        // including a quiet stretch before the first screen-on.
+        val from = firstSeen?.let { if (it - weekStart < DAY_MS) weekStart else it } ?: return null
+        val days = ((end - from).toDouble() / DAY_MS).coerceAtLeast(1.0)
+        return (total / days).toLong()
     }
 
     /** Average per day over the last 7 days from daily buckets, the same window Digital Wellbeing shows. */

@@ -24,6 +24,10 @@
     <string name="legend_future">لسه جايين</string>
     <string name="stat_daily">المتوسط اليومي</string>
     <string name="stat_social">سوشيال ميديا وفيديو</string>
+    <string name="scanned_at">اتقرت الساعة %1$s</string>
+    <string name="rescan">امسح من جديد</string>
+    <string name="stat_screen_on">الشاشة شغّالة، آخر ٧ أيام (في اليوم)</string>
+    <string name="stats_note">أرقام السنة بتحسب الوقت جوه التطبيقات. وقت الشاشة الشغّالة بيحسب كمان الشاشة الرئيسية وشاشة القفل، بنفس طريقة Digital Wellbeing. جوه التطبيقات آخر ٧ أيام: %1$s في اليوم.</string>
     <string name="stat_recent">آخر ٧ أيام، في اليوم</string>
     <string name="estimated_note">موبايلك محتفظ بالسجل من %1$s بس، فأرقام السنة كلها متقدّرة من متوسطك اليومي.</string>
 

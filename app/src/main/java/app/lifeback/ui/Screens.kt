@@ -5,6 +5,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -31,6 +32,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -165,7 +167,7 @@ fun EmptyScreen(onRetry: () -> Unit) {
 // ---------------------------------------------------------------- Report
 
 @Composable
-fun ReportScreen(r: Report) {
+fun ReportScreen(r: Report, onRescan: () -> Unit) {
     val context = LocalContext.current
     val totalH = r.totalMs / HOUR_MS
     val fullDays = r.totalMs.toDouble() / DAY_MS
@@ -185,7 +187,19 @@ fun ReportScreen(r: Report) {
         verticalArrangement = Arrangement.spacedBy(0.dp),
     ) {
         item {
-            Text(stringResource(R.string.year_label, r.year), style = MaterialTheme.typography.labelMedium, color = Mute)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.year_label, r.year), style = MaterialTheme.typography.labelMedium, color = Mute)
+                    val time = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(r.scannedAt))
+                    Text(stringResource(R.string.scanned_at, time), fontSize = 12.sp, color = Mute)
+                }
+                OutlinedButton(
+                    onClick = onRescan,
+                    modifier = Modifier.heightIn(min = 44.dp),
+                    border = BorderStroke(1.dp, Line),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Ink),
+                ) { Text(stringResource(R.string.rescan), fontSize = 14.sp) }
+            }
             Spacer(Modifier.height(14.dp))
             YearGrid(r.daysInYear, r.daysElapsed, fullDays.roundToInt(), fill.value)
             Spacer(Modifier.height(10.dp))
@@ -207,8 +221,17 @@ fun ReportScreen(r: Report) {
                 Stat(hm(r.dailyAvgMs), stringResource(R.string.stat_daily), Modifier.weight(1f))
                 Stat(num(r.socialMs / HOUR_MS) + " " + stringResource(R.string.unit_h),
                     stringResource(R.string.stat_social), Modifier.weight(1f), Coral)
-                Stat(hm(r.recentDailyMs), stringResource(R.string.stat_recent), Modifier.weight(1f))
+                if (r.recentScreenOnMs != null) {
+                    Stat(hm(r.recentScreenOnMs), stringResource(R.string.stat_screen_on), Modifier.weight(1f))
+                } else {
+                    Stat(hm(r.recentDailyMs), stringResource(R.string.stat_recent), Modifier.weight(1f))
+                }
             }
+            Spacer(Modifier.height(10.dp))
+            Text(
+                stringResource(R.string.stats_note, hm(r.recentDailyMs)),
+                style = MaterialTheme.typography.labelMedium, color = Mute,
+            )
             if (r.estimated) {
                 Spacer(Modifier.height(12.dp))
                 val date = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(r.coverageStart))

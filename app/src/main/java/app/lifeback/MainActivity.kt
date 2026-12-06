@@ -43,7 +43,7 @@ private fun App(vm: MainViewModel = viewModel()) {
             UiState.NeedsAccess -> IntroScreen(onGrant = vm.repo::openUsageAccessSettings)
             UiState.Loading -> LoadingScreen()
             UiState.Empty -> EmptyScreen(onRetry = { vm.refresh(force = true) })
-            is UiState.Ready -> ReportScreen(s.report)
+            is UiState.Ready -> ReportScreen(s.report, onRescan = { vm.refresh(force = true) })
         }
     }
 }
