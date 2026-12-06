@@ -28,8 +28,8 @@
     <string name="stat_social">Social media &amp; video</string>
     <string name="scanned_at">Scanned at %1$s</string>
     <string name="rescan">Scan again</string>
-    <string name="stat_screen_on">Screen on, last 7 days (per day)</string>
-    <string name="stats_note">Year figures count time inside apps. Screen-on time also includes the home and lock screen, the way Digital Wellbeing counts it. Inside apps, last 7 days: %1$s a day.</string>
+    <string name="stat_screen_on">Total screen time, last 7 days (per day)</string>
+    <string name="stats_note">Year figures count time inside apps only. Total screen time counts every minute the screen is on, home screen, notifications and lock screen included, the same as Digital Wellbeing. Time in apps, last 7 days: %1$s a day.</string>
     <string name="stat_recent">Last 7 days, per day</string>
     <string name="estimated_note">Your phone only kept history from %1$s, so the full-year numbers are estimated from your daily average.</string>
 

@@ -2,6 +2,11 @@
 
 Every push to `main` builds an APK and publishes it under Releases. The release notes on GitHub are written from this file by CI, so edit them here.
 
+## build-8: clearer naming
+
+**Changes**
+- "Screen on" renamed to "Total screen time" (the same name Digital Wellbeing uses), next to "Time in apps", with a plain explanation of the difference
+
 ## build-7: Release notes for every build
 
 **Changes**
