@@ -41,3 +41,7 @@ jobs:
           gh release create "build-${{ github.run_number }}" LifeBack.apk \
             --title "LifeBack test build ${{ github.run_number }}" \
             --notes "Open this page on your Android phone and tap LifeBack.apk to install."
+      - name: Write release notes from CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/sync_release_notes.py
