@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LifeBack</string>
+
+    <!-- Intro / permission -->
+    <string name="intro_title">How much of your year did your phone take?</string>
+    <string name="intro_body">LifeBack reads your phone\'s screen-time history since January 1 and turns it into one clear, honest report.</string>
+    <string name="privacy_1">No account, no internet, no ads. Nothing leaves your phone.</string>
+    <string name="privacy_2">Only time spent per app. Never your messages, photos or what you watch.</string>
+    <string name="privacy_3">You can turn access off anytime in Settings.</string>
+    <string name="disclosure_title">One permission needed</string>
+    <string name="disclosure_body">Android keeps screen time behind a setting called \"Usage access\". On the next screen, find LifeBack, switch it on, then come back here.</string>
+    <string name="grant_button">Give access and see my report</string>
+
+    <string name="loading">Reading your year…</string>
+    <string name="empty_title">No screen time found yet</string>
+    <string name="empty_body">This phone hasn\'t recorded any usage history we can read. If you just turned on access, wait a moment and try again.</string>
+    <string name="retry">Try again</string>
+
+    <!-- Report -->
+    <string name="year_label">Your %1$d on screen</string>
+    <string name="hero_label">full days on your phone since January 1</string>
+    <string name="hero_sub">%1$s hours in total. That\'s %2$s%% of every waking day.</string>
+    <string name="legend_lost">Days lost to the screen</string>
+    <string name="legend_elapsed">Rest of the year so far</string>
+    <string name="legend_future">Still ahead</string>
+    <string name="stat_daily">Daily average</string>
+    <string name="stat_social">Social media &amp; video</string>
+    <string name="stat_year">Days a year at this pace</string>
+    <string name="estimated_note">Your phone only kept history from %1$s, so the full-year numbers are estimated from your daily average.</string>
+
+    <string name="section_months">Month by month</string>
+    <string name="no_data">no data</string>
+    <string name="section_apps">Where the time went</string>
+    <string name="section_instead">What that time could have been</string>
+    <string name="eq_dinners">dinners with your family</string>
+    <string name="eq_books">books read cover to cover</string>
+    <string name="eq_languages">new languages learned to beginner level</string>
+    <string name="eq_walks">km walked with a friend</string>
+
+    <string name="section_cut">Win it back</string>
+    <string name="cut_label">If you cut %1$s a day from now on…</string>
+    <string name="cut_result">%1$s hours back every year</string>
+    <string name="cut_detail">That\'s %1$s full days a year, or %2$s family dinners.</string>
+
+    <string name="share_button">Share my result</string>
+    <string name="share_text">I\'ve spent %1$s full days on my phone since January 1 (%2$s hours). How about you? Check yours with LifeBack.</string>
+    <string name="footnote">Equivalents use rough averages: a book ≈ 7 hours, a family dinner ≈ 1.5 hours, a beginner level in a language ≈ 150 hours, walking at 5 km/h. Waking day = 16 hours.</string>
+
+    <string name="fmt_hm">%1$dh %2$dm</string>
+    <string name="fmt_h">%1$dh</string>
+    <string name="unit_h">h</string>
+    <string name="fmt_m">%1$dm</string>
+</resources>

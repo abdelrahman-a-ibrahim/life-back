@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LifeBack</string>
+
+    <string name="intro_title">موبايلك أخد قد إيه من سنتك؟</string>
+    <string name="intro_body">التطبيق بيقرا سجل استخدام موبايلك من أول يناير، ويحوّله لتقرير واحد واضح وصريح.</string>
+    <string name="privacy_1">من غير حساب ولا إنترنت ولا إعلانات. مفيش حاجة بتخرج من موبايلك.</string>
+    <string name="privacy_2">بس الوقت اللي قضيته في كل تطبيق. عمرنا ما بنشوف رسايلك ولا صورك ولا بتتفرج على إيه.</string>
+    <string name="privacy_3">تقدر تقفل الإذن في أي وقت من الإعدادات.</string>
+    <string name="disclosure_title">محتاجين إذن واحد بس</string>
+    <string name="disclosure_body">أندرويد بيحمي وقت الاستخدام بإعداد اسمه \"الوصول إلى بيانات الاستخدام\". في الشاشة الجاية، دوّر على LifeBack وفعّله، وارجع هنا.</string>
+    <string name="grant_button">اسمح وشوف تقريري</string>
+
+    <string name="loading">بنقرا سنتك…</string>
+    <string name="empty_title">لسه مفيش بيانات استخدام</string>
+    <string name="empty_body">الموبايل ده مسجّلش أي سجل استخدام نقدر نقراه. لو لسه مفعّل الإذن، استنى شوية وجرّب تاني.</string>
+    <string name="retry">جرّب تاني</string>
+
+    <string name="year_label">سنة %1$d على الشاشة</string>
+    <string name="hero_label">يوم كامل على موبايلك من أول يناير</string>
+    <string name="hero_sub">%1$s ساعة في المجموع. يعني %2$s%% من كل يوم وإنت صاحي.</string>
+    <string name="legend_lost">أيام راحت على الشاشة</string>
+    <string name="legend_elapsed">باقي السنة لحد النهارده</string>
+    <string name="legend_future">لسه جايين</string>
+    <string name="stat_daily">المتوسط اليومي</string>
+    <string name="stat_social">سوشيال ميديا وفيديو</string>
+    <string name="stat_year">يوم في السنة بالمعدل ده</string>
+    <string name="estimated_note">موبايلك محتفظ بالسجل من %1$s بس، فأرقام السنة كلها متقدّرة من متوسطك اليومي.</string>
+
+    <string name="section_months">شهر بشهر</string>
+    <string name="no_data">مفيش بيانات</string>
+    <string name="section_apps">الوقت راح فين</string>
+    <string name="section_instead">الوقت ده كان ممكن يبقى إيه</string>
+    <string name="eq_dinners">عشا مع عيلتك</string>
+    <string name="eq_books">كتاب تقراه من الجلدة للجلدة</string>
+    <string name="eq_languages">لغة جديدة لمستوى المبتدئ</string>
+    <string name="eq_walks">كيلو تمشيه مع صاحبك</string>
+
+    <string name="section_cut">استرجع وقتك</string>
+    <string name="cut_label">لو قلّلت %1$s في اليوم من النهارده…</string>
+    <string name="cut_result">%1$s ساعة ترجعلك كل سنة</string>
+    <string name="cut_detail">يعني %1$s يوم كامل في السنة، أو %2$s عشا مع العيلة.</string>
+
+    <string name="share_button">شارك نتيجتي</string>
+    <string name="share_text">قضيت %1$s يوم كامل على موبايلي من أول يناير (%2$s ساعة). وإنت؟ اعرف رقمك بتطبيق LifeBack.</string>
+    <string name="footnote">المقارنات بمتوسطات تقريبية: الكتاب ≈ ٧ ساعات، العشا العائلي ≈ ساعة ونص، مستوى المبتدئ في لغة ≈ ١٥٠ ساعة، المشي ٥ كم/ساعة. اليوم وإنت صاحي = ١٦ ساعة.</string>
+
+    <string name="fmt_hm">%1$d س %2$d د</string>
+    <string name="fmt_h">%1$d س</string>
+    <string name="unit_h">س</string>
+    <string name="fmt_m">%1$d د</string>
+</resources>
