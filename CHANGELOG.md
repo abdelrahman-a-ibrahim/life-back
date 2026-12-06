@@ -2,6 +2,12 @@
 
 Every push to `main` builds an APK and publishes it under Releases. The release notes on GitHub are written from this file by CI, so edit them here.
 
+## build-9: honest app bars
+
+**Changes**
+- App bars in "Where the time went" now show each app's share of your total screen time (YouTube ≈ 26%), not its size compared with the top app, which always filled the bar
+- Percentage shown next to the hours
+
 ## build-8: clearer naming
 
 **Changes**

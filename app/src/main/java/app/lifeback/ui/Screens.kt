@@ -255,8 +255,9 @@ fun ReportScreen(r: Report, onRescan: () -> Unit) {
         }
         if (r.apps.isNotEmpty()) {
             item { SectionTitle(stringResource(R.string.section_apps)) }
-            val max = r.apps.first().millis.coerceAtLeast(1)
-            items(r.apps.size) { i -> AppRow(r.apps[i], r.apps[i].millis.toFloat() / max) }
+            // Each bar is the app's share of all screen time this year, not of the top app.
+            val total = r.totalMs.coerceAtLeast(1)
+            items(r.apps.size) { i -> AppRow(r.apps[i], r.apps[i].millis.toFloat() / total) }
         }
         item {
             SectionTitle(stringResource(R.string.section_instead))
@@ -403,13 +404,17 @@ private fun AppRow(app: AppUsage, fraction: Float) {
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(8.dp))
-                Text(num(app.millis / HOUR_MS) + " " + stringResource(R.string.unit_h), style = MaterialTheme.typography.bodyMedium, color = Mute, maxLines = 1)
+                Text(
+                    num(app.millis / HOUR_MS) + " " + stringResource(R.string.unit_h) + " · " +
+                        NumberFormat.getPercentInstance().format(fraction.toDouble()),
+                    style = MaterialTheme.typography.bodyMedium, color = Mute, maxLines = 1,
+                )
             }
             Spacer(Modifier.height(6.dp))
             Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(CellFuture)) {
                 Box(
                     Modifier
-                        .fillMaxWidth(fraction.coerceIn(0.02f, 1f))
+                        .fillMaxWidth(fraction.coerceIn(0.01f, 1f))
                         .fillMaxHeight()
                         .clip(RoundedCornerShape(3.dp))
                         .background(if (app.isSocial) Coral else Mute),
