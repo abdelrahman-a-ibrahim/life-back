@@ -37,11 +37,15 @@ data class Report(
     val totalMs: Long,
     val socialMs: Long,
     val dailyAvgMs: Long,
+    /** Average per day over the last 7 days, comparable with Digital Wellbeing. */
+    val recentDailyMs: Long,
     /** True when the phone's history doesn't reach back to January 1 and the gap is filled from the daily average. */
     val estimated: Boolean,
     val coverageStart: Long,
-    /** Screen time per calendar month; null where the phone kept no history for that month. */
-    val months: List<Long?>,
+    /** Average screen time per day in each calendar month; null where the phone kept no history. */
+    val monthDailyAvg: List<Long?>,
+    /** Months whose numbers come from Android's yearly summary, spread evenly, so they're approximate. */
+    val monthEstimated: List<Boolean>,
     val apps: List<AppUsage>,
 )
 
@@ -98,11 +102,14 @@ class UsageRepository(private val context: Context) {
         val perPkg = HashMap<String, Double>()
         val months = DoubleArray(12)
         val monthCoverage = LongArray(12)
+        val monthEstimated = BooleanArray(12)
         val covered = mutableListOf<LongArray>()
 
         // Android keeps fine-grained buckets for recent days and coarser ones further back
         // (daily ≈ last week or two, weekly ≈ a month, monthly ≈ 6 months, yearly ≈ years).
-        // Walk from finest to coarsest and only count time not already covered by a finer bucket.
+        // Walk from finest to coarsest and count every moment of time exactly once: buckets
+        // can overlap, even within one interval, so each bucket only adds the part that no
+        // earlier bucket has covered yet.
         val intervals = intArrayOf(
             UsageStatsManager.INTERVAL_DAILY,
             UsageStatsManager.INTERVAL_WEEKLY,
@@ -111,8 +118,9 @@ class UsageRepository(private val context: Context) {
         )
         for (interval in intervals) {
             val list: List<UsageStats> = usm?.queryUsageStats(interval, start, end).orEmpty()
-            val newlyCovered = mutableListOf<LongArray>()
-            for ((range, entries) in list.groupBy { it.firstTimeStamp to it.lastTimeStamp }) {
+            val buckets = list.groupBy { it.firstTimeStamp to it.lastTimeStamp }
+                .entries.sortedBy { it.key.first }
+            for ((range, entries) in buckets) {
                 val (bucketStart, bucketEnd) = range
                 val bucketLen = (bucketEnd - bucketStart).coerceAtLeast(1L)
                 val segments = uncovered(maxOf(bucketStart, start), minOf(bucketEnd, end), covered)
@@ -133,15 +141,15 @@ class UsageRepository(private val context: Context) {
                         if (overlap > 0) {
                             months[m] += bucketTotal * overlap.toDouble() / bucketLen
                             monthCoverage[m] += overlap
+                            if (interval == UsageStatsManager.INTERVAL_YEARLY) monthEstimated[m] = true
                         }
                     }
-                    newlyCovered += seg
+                    covered += seg
                 }
             }
-            covered += newlyCovered
         }
 
-        val coveredLen = covered.sumOf { it[1] - it[0] }
+        val coveredLen = covered.sumOf { it[1] - it[0] }.coerceAtMost(end - start)
         val coverageStart = covered.minOfOrNull { it[0] } ?: end
         val coveredTotal = perPkg.values.sum()
         val coveredDays = (coveredLen.toDouble() / DAY_MS).coerceAtLeast(1.0)
@@ -167,11 +175,36 @@ class UsageRepository(private val context: Context) {
             totalMs = total.toLong(),
             socialMs = social.toLong(),
             dailyAvgMs = dailyAvg.toLong(),
+            recentDailyMs = recentDailyAverage(usm, allowed, end),
             estimated = estimated,
             coverageStart = coverageStart,
-            months = List(12) { m -> if (monthCoverage[m] >= DAY_MS) months[m].toLong() else null },
+            monthDailyAvg = List(12) { m ->
+                if (monthCoverage[m] >= DAY_MS) (months[m] / (monthCoverage[m].toDouble() / DAY_MS)).toLong() else null
+            },
+            monthEstimated = monthEstimated.toList(),
             apps = apps,
         )
+    }
+
+    /** Average per day over the last 7 days from daily buckets, the same window Digital Wellbeing shows. */
+    private fun recentDailyAverage(usm: UsageStatsManager?, allowed: Set<String>, end: Long): Long {
+        val weekStart = end - 7 * DAY_MS
+        val covered = mutableListOf<LongArray>()
+        var total = 0.0
+        val buckets = usm?.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, weekStart, end).orEmpty()
+            .groupBy { it.firstTimeStamp to it.lastTimeStamp }
+            .entries.sortedBy { it.key.first }
+        for ((range, entries) in buckets) {
+            val (b, e) = range
+            val len = (e - b).coerceAtLeast(1L)
+            val sum = entries.filter { it.packageName in allowed }.sumOf { it.totalTimeInForeground }
+            for (seg in uncovered(maxOf(b, weekStart), minOf(e, end), covered)) {
+                total += sum * (seg[1] - seg[0]).toDouble() / len
+                covered += seg
+            }
+        }
+        val days = (covered.sumOf { it[1] - it[0] }.toDouble() / DAY_MS).coerceAtLeast(1.0)
+        return (total / days).toLong()
     }
 
     /** Parts of [b, e) not already inside any range in [covered]. */
@@ -209,13 +242,10 @@ class UsageRepository(private val context: Context) {
         return set
     }
 
-    private val socialCache = HashMap<String, Boolean>()
-
-    private fun isSocial(pkg: String): Boolean = socialCache.getOrPut(pkg) {
-        if (KNOWN_SOCIAL.any { pkg == it || pkg.startsWith("$it.") }) return@getOrPut true
-        val info = appInfo(pkg) ?: return@getOrPut false
-        info.category == ApplicationInfo.CATEGORY_SOCIAL || info.category == ApplicationInfo.CATEGORY_VIDEO
-    }
+    /** Social media and short-video/streaming apps. An explicit list: Android's own app categories
+     *  label email, browsers and messengers as "social", which inflates the number. */
+    private fun isSocial(pkg: String): Boolean =
+        KNOWN_SOCIAL.any { pkg == it || pkg.startsWith("$it.") }
 
     private fun appInfo(pkg: String): ApplicationInfo? = try {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -239,10 +269,14 @@ class UsageRepository(private val context: Context) {
 
     private companion object {
         val KNOWN_SOCIAL = listOf(
-            "com.instagram.android", "com.instagram.barcelona", "com.zhiliaoapp.musically",
-            "com.ss.android.ugc.trill", "com.facebook.katana", "com.facebook.lite",
-            "com.snapchat.android", "com.google.android.youtube", "com.twitter.android",
-            "com.reddit.frontpage", "com.pinterest", "com.linkedin.android", "tv.twitch.android.app",
+            // Social
+            "com.instagram.android", "com.instagram.barcelona", "com.facebook.katana", "com.facebook.lite",
+            "com.snapchat.android", "com.twitter.android", "com.reddit.frontpage", "com.pinterest",
+            "com.linkedin.android", "com.tumblr", "com.bereal.ft",
+            // Short video and streaming
+            "com.zhiliaoapp.musically", "com.ss.android.ugc.trill", "com.google.android.youtube",
+            "com.netflix.mediaclient", "net.mbc.shahid", "com.watchit.vod", "tv.twitch.android.app",
+            "com.amazon.avod.thirdpartyclient", "com.disney.disneyplus", "com.osn.go",
         )
     }
 }

@@ -207,7 +207,7 @@ fun ReportScreen(r: Report) {
                 Stat(hm(r.dailyAvgMs), stringResource(R.string.stat_daily), Modifier.weight(1f))
                 Stat(num(r.socialMs / HOUR_MS) + " " + stringResource(R.string.unit_h),
                     stringResource(R.string.stat_social), Modifier.weight(1f), Coral)
-                Stat(num(dailyH * 365 / 24), stringResource(R.string.stat_year), Modifier.weight(1f))
+                Stat(hm(r.recentDailyMs), stringResource(R.string.stat_recent), Modifier.weight(1f))
             }
             if (r.estimated) {
                 Spacer(Modifier.height(12.dp))
@@ -217,7 +217,12 @@ fun ReportScreen(r: Report) {
         }
         item {
             SectionTitle(stringResource(R.string.section_months))
-            MonthBars(r.months)
+            MonthBars(r.monthDailyAvg, r.monthEstimated)
+            Spacer(Modifier.height(8.dp))
+            Text(
+                stringResource(if (r.monthEstimated.any { it }) R.string.months_caption_est else R.string.months_caption),
+                style = MaterialTheme.typography.labelMedium, color = Mute,
+            )
         }
         if (r.apps.isNotEmpty()) {
             item { SectionTitle(stringResource(R.string.section_apps)) }
@@ -292,8 +297,8 @@ private fun Legend() {
             CellPast to R.string.legend_elapsed,
             CellFuture to R.string.legend_future,
         ).forEach { (color, label) ->
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f, fill = false)) {
-                Box(Modifier.size(10.dp).clip(RoundedCornerShape(2.dp)).background(color))
+            Row(verticalAlignment = Alignment.Top, modifier = Modifier.weight(1f, fill = false)) {
+                Box(Modifier.padding(top = 3.dp).size(10.dp).clip(RoundedCornerShape(2.dp)).background(color))
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(label), fontSize = 12.sp, color = Mute, maxLines = 2)
             }
@@ -324,7 +329,7 @@ private fun SectionTitle(text: String) {
 }
 
 @Composable
-private fun MonthBars(months: List<Long?>) {
+private fun MonthBars(months: List<Long?>, estimated: List<Boolean>) {
     val max = months.maxOf { it ?: 0L }.coerceAtLeast(1L)
     val locale = Locale.getDefault()
     Row(Modifier.fillMaxWidth().height(150.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -337,7 +342,7 @@ private fun MonthBars(months: List<Long?>) {
                                 .fillMaxWidth()
                                 .fillMaxHeight((ms.toFloat() / max).coerceIn(0.02f, 1f))
                                 .clip(RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
-                                .background(Coral),
+                                .background(if (estimated[m]) Coral.copy(alpha = 0.45f) else Coral),
                         )
                     } else {
                         Box(Modifier.fillMaxWidth().height(2.dp).background(Line))

@@ -26,10 +26,12 @@
     <string name="legend_future">Still ahead</string>
     <string name="stat_daily">Daily average</string>
     <string name="stat_social">Social media &amp; video</string>
-    <string name="stat_year">Days a year at this pace</string>
+    <string name="stat_recent">Last 7 days, per day</string>
     <string name="estimated_note">Your phone only kept history from %1$s, so the full-year numbers are estimated from your daily average.</string>
 
     <string name="section_months">Month by month</string>
+    <string name="months_caption">Average per day in each month.</string>
+    <string name="months_caption_est">Average per day in each month. Lighter bars come from Android\'s yearly summary, so they\'re approximate.</string>
     <string name="no_data">no data</string>
     <string name="section_apps">Where the time went</string>
     <string name="section_instead">What that time could have been</string>

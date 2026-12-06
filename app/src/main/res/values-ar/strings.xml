@@ -24,10 +24,12 @@
     <string name="legend_future">لسه جايين</string>
     <string name="stat_daily">المتوسط اليومي</string>
     <string name="stat_social">سوشيال ميديا وفيديو</string>
-    <string name="stat_year">يوم في السنة بالمعدل ده</string>
+    <string name="stat_recent">آخر ٧ أيام، في اليوم</string>
     <string name="estimated_note">موبايلك محتفظ بالسجل من %1$s بس، فأرقام السنة كلها متقدّرة من متوسطك اليومي.</string>
 
     <string name="section_months">شهر بشهر</string>
+    <string name="months_caption">متوسط اليوم في كل شهر.</string>
+    <string name="months_caption_est">متوسط اليوم في كل شهر. الأعمدة الفاتحة جاية من ملخص أندرويد السنوي، فهي تقريبية.</string>
     <string name="no_data">مفيش بيانات</string>
     <string name="section_apps">الوقت راح فين</string>
     <string name="section_instead">الوقت ده كان ممكن يبقى إيه</string>
