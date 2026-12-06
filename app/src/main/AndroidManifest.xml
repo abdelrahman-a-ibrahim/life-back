@@ -36,6 +36,17 @@
             </intent-filter>
         </activity>
 
+        <!-- Remembers the language picked in the app on Android 12 and older
+             (Android 13+ keeps it in system settings). It stores only "ar" or "en". -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+
         <!-- Turn off EmojiCompat's auto-start: it can ask the Google Play fonts provider to download
              an emoji font. Not needed here, and keeps the app talking to nothing outside itself. -->
         <provider

@@ -53,7 +53,10 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.os.LocaleListCompat
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -106,6 +109,7 @@ fun IntroScreen(onGrant: () -> Unit) {
             .padding(insets)
             .padding(horizontal = screenPadding, vertical = 16.dp),
     ) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { LanguageToggle() }
         Spacer(Modifier.height(12.dp))
         YearGrid(daysInYear = 365, daysElapsed = 0, lostDays = 0, progress = 1f)
         Spacer(Modifier.height(28.dp))
@@ -199,6 +203,8 @@ fun ReportScreen(r: Report, onRescan: () -> Unit) {
                     border = BorderStroke(1.dp, Line),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Ink),
                 ) { Text(stringResource(R.string.rescan), fontSize = 14.sp) }
+                Spacer(Modifier.width(8.dp))
+                LanguageToggle()
             }
             Spacer(Modifier.height(14.dp))
             YearGrid(r.daysInYear, r.daysElapsed, fullDays.roundToInt(), fill.value)
@@ -451,6 +457,21 @@ private fun CutCard() {
         Spacer(Modifier.height(6.dp))
         Text(stringResource(R.string.cut_detail, num(perYearH / 24), num(perYearH / 1.5)), style = MaterialTheme.typography.bodyMedium)
     }
+}
+
+/** Switches the app between Arabic and English. Shows the language you'd switch to. */
+@Composable
+fun LanguageToggle() {
+    val isArabic = LocalConfiguration.current.locales[0].language == "ar"
+    OutlinedButton(
+        onClick = {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(if (isArabic) "en" else "ar"))
+        },
+        modifier = Modifier.heightIn(min = 44.dp),
+        border = BorderStroke(1.dp, Line),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = Ink),
+        contentPadding = PaddingValues(horizontal = 14.dp),
+    ) { Text(if (isArabic) "English" else "عربي", fontSize = 14.sp) }
 }
 
 @Composable
