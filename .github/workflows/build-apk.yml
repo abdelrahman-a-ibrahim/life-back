@@ -26,6 +26,13 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
+      - name: Privacy check (fail if the APK can reach the internet)
+        run: |
+          AAPT2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | tail -1)
+          "$AAPT2" dump permissions app/build/outputs/apk/debug/app-debug.apk | tee perms.txt
+          if grep -E "INTERNET|ACCESS_NETWORK_STATE|READ_CONTACTS|READ_SMS|ACCESS_FINE_LOCATION|ACCESS_COARSE_LOCATION|CAMERA|RECORD_AUDIO|READ_EXTERNAL_STORAGE|READ_MEDIA" perms.txt; then
+            echo "::error::Unexpected sensitive permission in the APK"; exit 1
+          fi
       - name: Publish APK as a release (download it from your phone)
         env:
           GH_TOKEN: ${{ github.token }}
